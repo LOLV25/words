@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Andrea - San Valentín 2026 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+            background: #000;
+        }
+
+        /* Canvas de fondo para todas las páginas */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        /* Container de páginas */
+        .page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .page.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .page-content {
+            max-width: 800px;
+            width: 100%;
+            max-height: 85vh;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 105, 180, 0.5);
+            border-radius: 30px;
+            padding: 60px 40px;
+            box-shadow: 0 0 50px rgba(255, 105, 180, 0.3);
+            animation: pageIn 0.8s ease;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar personalizado */
+        .page-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .page-content::-webkit-scrollbar-track {
+            background: rgba(255, 105, 180, 0.1);
+            border-radius: 10px;
+        }
+
+        .page-content::-webkit-scrollbar-thumb {
+            background: rgba(255, 105, 180, 0.5);
+            border-radius: 10px;
+        }
+
+        .page-content::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 105, 180, 0.8);
+        }
+
+        @keyframes pageIn {
+            from {
+                transform: scale(0.9) translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Estilos de texto */
+        h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(45deg, #ff1493, #ff69b4, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 30px;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: #ff69b4;
+            margin-bottom: 25px;
+            text-shadow: 0 0 20px rgba(255, 105, 180, 0.8);
+        }
+
+        p {
+            font-size: 1.4rem;
+            color: #fff;
+            line-height: 2;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+        }
+
+        .highlight {
+            font-size: 1.6rem;
+            color: #ffd700;
+            font-weight: bold;
+            font-style: italic;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+            display: block;
+            margin: 30px 0;
+        }
+
+        /* Botones */
+        .btn {
+            background: linear-gradient(135deg, #ff1493, #ff69b4);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 15px 10px;
+            box-shadow: 0 0 30px rgba(255, 105, 180, 0.6);
+            transition: all 0.3s ease;
+            font-family: 'Georgia', serif;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 50px rgba(255, 105, 180, 0.9);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            box-shadow: 0 0 30px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 0 50px rgba(102, 126, 234, 0.9);
+        }
+
+        /* Lista de razones */
+        .reasons-list {
+            text-align: left;
+            margin: 30px auto;
+            max-width: 600px;
+        }
+
+        .reason-item {
+            background: rgba(255, 105, 180, 0.1);
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #ff69b4;
+            border-radius: 10px;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .reason-item h3 {
+            color: #ff69b4;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .reason-item p {
+            font-size: 1.2rem;
+            margin: 0;
+        }
+
+        /* Timeline */
+        .timeline {
+            max-width: 700px;
+            margin: 30px auto;
+        }
+
+        .timeline-item {
+            background: rgba(255, 215, 0, 0.1);
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            animation: fadeInUp 0.6s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .timeline-item .date {
+            color: #ffd700;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .timeline-item p {
+            font-size: 1.3rem;
+        }
+
+        /* Galería de emojis */
+        .emoji-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .emoji-item {
+            font-size: 3rem;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: float 3s ease-in-out infinite;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        .emoji-item:hover {
+            transform: scale(1.2) rotate(10deg);
+            background: rgba(255, 105, 180, 0.2);
+        }
+
+        .emoji-item:active {
+            transform: scale(1.3) rotate(15deg);
+            background: rgba(255, 105, 180, 0.3);
+        }
+
+        .emoji-item:nth-child(1) { animation-delay: 0s; }
+        .emoji-item:nth-child(2) { animation-delay: 0.2s; }
+        .emoji-item:nth-child(3) { animation-delay: 0.4s; }
+        .emoji-item:nth-child(4) { animation-delay: 0.6s; }
+        .emoji-item:nth-child(5) { animation-delay: 0.8s; }
+        .emoji-item:nth-child(6) { animation-delay: 1s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Quiz */
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 15px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            color: #fff;
+        }
+
+        .quiz-option:hover {
+            background: rgba(255, 105, 180, 0.2);
+            border-color: #ff69b4;
+            transform: translateX(10px);
+        }
+
+        .quiz-result {
+            background: rgba(255, 215, 0, 0.2);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 30px;
+            border: 2px solid #ffd700;
+            display: none;
+        }
+
+        .quiz-result.show {
+            display: block;
+            animation: popIn 0.5s ease;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            70% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Progreso */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ff1493, #ff69b4, #ffd700);
+            z-index: 1000;
+            transition: width 0.3s ease;
+        }
+
+        /* Navegación */
+        .nav-buttons {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Contador de página */
+        .page-counter {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            padding: 10px 25px;
+            border-radius: 50px;
+            color: #ff69b4;
+            font-size: 1.1rem;
+            z-index: 100;
+            border: 2px solid rgba(255, 105, 180, 0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page {
+                padding: 10px;
+            }
+            
+            .page-content {
+                padding: 35px 25px;
+                max-height: 90vh;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            p {
+                font-size: 1.2rem;
+            }
+
+            .btn {
+                padding: 15px 35px;
+                font-size: 1.1rem;
+            }
+
+            .emoji-gallery {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 15px;
+            }
+
+            .emoji-item {
+                font-size: 2.5rem;
+                padding: 15px;
+            }
+            
+            .reason-item, .timeline-item {
+                padding: 18px;
+            }
+            
+            .reason-item p, .timeline-item p {
+                font-size: 1.1rem;
+            }
+            
+            .page-counter {
+                bottom: 15px;
+                font-size: 1rem;
+                padding: 8px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="page-counter" id="pageCounter">Página 1 de 8</div>
+
+    <audio id="backgroundMusic" loop>
+        <source src="Party.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- bienvenida -->
+    <div class="page active" id="page1">
+        <div class="page-content">
+            <h1>Feliz San Valentín 💕</h1>
+            <h2>Linda 😚</h2>
+            <p>Hoy es un día especial, y quería hacer algo diferente para ti...</p>
+            
+            <p>Y Preparé una pequeña aventura con 8 páginas llenas de cosas que quiero decirte.</p>
+            <span class="highlight">¿ Estas lista mi princesa para comenzar? 🥰🌹</span>
+            <div class="nav-buttons">
+                <button class="btn" onclick="nextPage()">Empezar el viaje 💖</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="page" id="page2">
+        <div class="page-content">
+            <h2>¿Por qué eres especial? ✨</h2>
+            <p>Hay tantas razones, pero aquí van algunas...</p>
+            
+            <div class="reasons-list">
+                <div class="reason-item" style="animation-delay: 0.2s">
+                    <h3>💫 Tu energía</h3>
+                    <p>Iluminas cada espacio donde estás, haces que todo sea mejor, aunque aun no nos vemos siento eso de ti princesa jeje</p>
+                </div>
+                <div class="reason-item" style="animation-delay: 0.4s">
+                    <h3>😊 Tu sonrisa</h3>
+                    <p>Es contagiosa me encanta jiji y tiene el poder de cambiar mi día completamente</p>
+                </div>
+                <div class="reason-item" style="animation-delay: 0.6s">
+                    <h3>💭 Nuestras conversaciones</h3>
+                    <p>Puedo hablar de todo contigo 😅, nunca me aburro, me gusta siempre escucharte aun cuando se estresa jiji</p>
+                </div>
+                <div class="reason-item" style="animation-delay: 0.8s">
+                    <h3>🌟 Tu autenticidad</h3>
+                    <p>Eres genuina, y eso es algo hermoso, eres buena, bonita y fuerte.
+                        Valiente, real y leal.
+                        Sincera, grande y resiliente.
+                        En paz, muy capaz.
+                        No eres mucho... ERES TODO 🌸
+                    </p>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn-secondary btn" onclick="previousPage()">← Atrás</button>
+                <button class="btn" onclick="nextPage()">Siguiente →</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="page" id="page3">
+        <div class="page-content">
+            <h2>Momentos que atesoro 📸</h2>
+            <p>Desde que te conozco, cada momento se vuelve especial...</p>
+            
+            <div class="timeline">
+                <div class="timeline-item" style="animation-delay: 0.2s">
+                    <div class="date">El primer "Hola" 👋</div>
+                    <p>Cuando empezamos a hablar y me di cuenta de que eras diferente a las demás personas, y quise seguir hablando contigo, me gustó 😊</p>
+                </div>
+                <div class="timeline-item" style="animation-delay: 0.6s">
+                    <div class="date">Las risas 😂</div>
+                    <p>Se que aun no te ries tanto conmigo jaja pero cuando nos vayamos a ver seguido pasarás siempre sonriendo a mi lado 😊</p>
+                </div>
+                <div class="timeline-item" style="animation-delay: 0.8s">
+                    <div class="date">Cada buenos días y buenas noches 🌙</div>
+                    <p>Esos mensajes pueden ser simples pero para mi se volvieron mi parte favorita del día 😅</p>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn-secondary btn" onclick="previousPage()">← Atrás</button>
+                <button class="btn" onclick="nextPage()">Siguiente →</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="page" id="page4">
+        <div class="page-content">
+            <h2>Cosas que me encantan de ti 💕</h2>
+            <p style="font-size: 1.6rem; margin-bottom: 30px;">
+                Que eres bonita, tu linda sonrisa.<br>
+                Eres muy valiente, y trasnparente.<br>
+                Sincera, y todo eso hoy en dia vale oro en una chica como tu.<br>
+                Y que bueno encontrarte en mi camino 💕.
+            </p>
+            <span class="highlight" style="font-size: 2.2rem;">
+                Como lo dije antes , no eres mucho...<br>
+                ERES TODO 😊🌸
+            </span>
+            <p style="margin-top: 30px;">
+                Cada una de estas palabras te describe perfectamente, y cada día descubro algo nuevo que me gusta de ti, y quizas ya lo sepas pero queria decirtelo y que lo tengas siempre presente, porque eres una persona increíble y mereces saberlo siempre, y que te estas conviertiendo en alguien especial e importante en mi corazoncito 😁💖
+            </p>
+
+            <div class="nav-buttons">
+                <button class="btn-secondary btn" onclick="previousPage()">← Atrás</button>
+                <button class="btn" onclick="nextPage()">Siguiente →</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="page" id="page5">
+        <div class="page-content">
+            <h2>Lo que siento al pasar tiempo contigo 🎭</h2>
+            <p>Cada emoji representa una emoción cuando estoy contigo 😅...</p>
+            
+            <div class="emoji-gallery">
+                <div class="emoji-item" data-msg="Soy feliz cada vez que hablo contigo 😊">😊</div>
+                <div class="emoji-item" data-msg="Esto representa lo mucho que la quiero ❤️">❤️</div>
+                <div class="emoji-item" data-msg="Así me emociono cuando veo un mensaje suyo 🤩">🤩</div>
+                <div class="emoji-item" data-msg="Contigo siento una tranquilidad muy bonita 😌">😌</div>
+                <div class="emoji-item" data-msg="Sonrio mucho sin darte cuenta 😄">😄</div>
+                <div class="emoji-item" data-msg="Todo mi cariño es para ti linda 🥰">🥰</div>
+            </div>
+
+            <div id="emojiMeaning" style="
+                margin-top:25px;
+                font-size:1.4rem;
+                color:#ffd700;
+                min-height:60px;
+                transition:0.3s;
+                text-shadow:0 0 15px rgba(255,215,0,0.8);
+                font-weight: bold;
+            ">
+                Toca un emoji para ver el mensaje 😊
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn-secondary btn" onclick="previousPage()">← Atrás</button>
+                <button class="btn" onclick="nextPage()">Siguiente →</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="page" id="page6">
+        <div class="page-content">
+            <h2>Una pregunta para ti... 💭</h2>
+            <p style="font-size: 1.5rem; margin-bottom: 30px;">
+                ¿Sabías que...?
+            </p>
+            
+            <div class="quiz-option" onclick="showQuizResult(1)">
+                Pienso en ti más de lo que imaginas
+            </div>
+            <div class="quiz-option" onclick="showQuizResult(2)">
+                Siempre Guardare cada detalle junto a ti, y todas las cosas importantes 😊
+            </div>
+            <div class="quiz-option" onclick="showQuizResult(3)">
+                Todas las anteriores son verdad
+            </div>
+
+            <div class="quiz-result" id="quizResult">
+                <h3 style="color: #ffd700; font-size: 2rem; margin-bottom: 20px;">¡Correcto! ✨</h3>
+                <p style="font-size: 1.4rem;">
+                    Todas son ciertas. Pienso en ti constantemente, y cada momento contigo es tan valioso que no quiero olvidarlo.
+                </p>
+                <p style="margin-top: 20px; color: #ff69b4; font-size: 1.3rem;">
+                    Eres importante para mí de formas que ni siquiera puedo explicar completamente 💕
+                </p>
+            </div>
+
+            <div class="nav-buttons" style="margin-top: 30px;">
+                <button class="btn-secondary btn" onclick="previousPage()">← Atrás</button>
+                <button class="btn" onclick="nextPage()">Siguiente →</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="page" id="page7">
+        <div class="page-content">
+            <h2>Un mensaje especial 💌</h2>
+            <p style="font-size: 1.5rem; line-height: 2.2;">
+                Dicen que lo bello siempre es fugaz, que las cosas hermosas duran poco.
+            </p>
+            <p style="font-size: 1.5rem; line-height: 2.2;">
+                Pero tú eres la excepción que desafía todas esas reglas.Pero tu eres la excepción que desafía todas esas reglas. Eres una belleza que no se desvanece, un tesoro que no se pierde con el tiempo.
+            </p>
+            <p style="font-size: 1.5rem; line-height: 2.2;">
+                No te pido que seas mi destino, te pido que seas el camino;
+                porque no me importa a donde lleguemos, siempre y cuando el paisaje sea el brillo de tus ojos cada mañana ☺️...
+            </p>
+            
+            <span class="highlight" style="font-size: 2rem; margin: 40px 0;">
+                Tú no eres mi catorce de febrero,<br>
+                Eres mi segundo,<br>
+                de cada minuto,<br>
+                del año entero 🥰🌸...
+            </span>
+
+            <div class="nav-buttons">
+                <button class="btn-secondary btn" onclick="previousPage()">← Atrás</button>
+                <button class="btn" onclick="nextPage()">Ver el final →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Final -->
+    <div class="page" id="page8">
+        <div class="page-content">
+            <h1>Para Ti, Andrea 💕</h1>
+            <p style="font-size: 1.6rem; margin: 30px 0;">
+                Gracias por ser como eres.<br>
+                Por cada sonrisa, cada palabra, cada momento.
+            </p>
+            <p style="font-size: 1.6rem;">
+                Gracias por existir y por permitirme conocerte.
+            </p>
+            
+            <span class="highlight" style="font-size: 2.5rem; margin: 50px 0;">
+                ¡Feliz Día Princesa! 🌹
+            </span>
+
+            <p style="font-size: 1.4rem; color: #ffd700; margin-top: 40px;">
+                14 de Febrero, 2026<br>
+                Con todo mi cariño ❤️
+            </p>
+
+            <div class="nav-buttons">
+                <button class="btn-secondary btn" onclick="previousPage()">← Atrás</button>
+                <button class="btn" onclick="goToStart()">Volver al inicio 🔄</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 1;
+        const totalPages = 8;
+
+        window.addEventListener('load', function() {
+            const audio = document.getElementById('backgroundMusic');
+            audio.volume = 0.3;
+            audio.play().catch(() => {});
+            
+            setTimeout(initEmojiInteraction, 500);
+        });
+
+        document.addEventListener('click', function playOnce() {
+            document.getElementById('backgroundMusic').play();
+        }, { once: true });
+
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const particles = [];
+        const particleCount = 100;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.speedY = (Math.random() - 0.5) * 0.5;
+                this.opacity = Math.random() * 0.5 + 0.3;
+                this.color = ['#ff1493', '#ff69b4', '#ffd700'][Math.floor(Math.random() * 3)];
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.opacity;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+
+        function animateBackground() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.globalAlpha = 1;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            requestAnimationFrame(animateBackground);
+        }
+
+        animateBackground();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                document.getElementById(`page${currentPage}`).classList.remove('active');
+                currentPage++;
+                document.getElementById(`page${currentPage}`).classList.add('active');
+                updateProgress();
+                createHeartExplosion();
+                
+                if (currentPage === 5) {
+                    setTimeout(initEmojiInteraction, 300);
+                }
+            }
+        }
+
+        function previousPage() {
+            if (currentPage > 1) {
+                document.getElementById(`page${currentPage}`).classList.remove('active');
+                currentPage--;
+                document.getElementById(`page${currentPage}`).classList.add('active');
+                updateProgress();
+                
+                if (currentPage === 5) {
+                    setTimeout(initEmojiInteraction, 300);
+                }
+            }
+        }
+
+        function goToStart() {
+            document.getElementById(`page${currentPage}`).classList.remove('active');
+            currentPage = 1;
+            document.getElementById(`page${currentPage}`).classList.add('active');
+            updateProgress();
+            createHeartExplosion();
+        }
+
+        function updateProgress() {
+            const progress = (currentPage / totalPages) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('pageCounter').textContent = `Página ${currentPage} de ${totalPages}`;
+        }
+
+        function showQuizResult(option) {
+            document.getElementById('quizResult').classList.add('show');
+            createHeartExplosion();
+        }
+
+        function createHeartExplosion() {
+            for (let i = 0; i < 10; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = ['❤️', '💕', '💖', '💗'][Math.floor(Math.random() * 4)];
+                heart.style.position = 'fixed';
+                heart.style.left = '50%';
+                heart.style.top = '50%';
+                heart.style.fontSize = '2rem';
+                heart.style.pointerEvents = 'none';
+                heart.style.zIndex = '1000';
+                
+                const angle = (Math.PI * 2 * i) / 10;
+                const velocity = 5;
+                
+                document.body.appendChild(heart);
+                
+                let posX = 0;
+                let posY = 0;
+                let opacity = 1;
+                
+                const animate = () => {
+                    posX += Math.cos(angle) * velocity;
+                    posY += Math.sin(angle) * velocity;
+                    opacity -= 0.02;
+                    
+                    heart.style.transform = `translate(${posX}px, ${posY}px)`;
+                    heart.style.opacity = opacity;
+                    
+                    if (opacity > 0) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        heart.remove();
+                    }
+                };
+                
+                animate();
+            }
+        }
+
+        function initEmojiInteraction() {
+            const emojis = document.querySelectorAll('.emoji-item');
+            const meaningBox = document.getElementById('emojiMeaning');
+
+            if (!meaningBox || emojis.length === 0) {
+                return;
+            }
+
+            emojis.forEach(emoji => {
+                // Para móvil - touchstart
+                emoji.addEventListener('touchstart', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    showEmojiMessage(this, meaningBox);
+                });
+
+                // Para PC - click
+                emoji.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    showEmojiMessage(this, meaningBox);
+                });
+            });
+
+            console.log('Emojis interactivos inicializados');
+        }
+
+        function showEmojiMessage(emoji, meaningBox) {
+            const mensaje = emoji.getAttribute('data-msg');
+            
+            if (!meaningBox || !mensaje) return;
+
+            // Cambiar el texto
+            meaningBox.textContent = mensaje;
+            meaningBox.style.opacity = '1';
+
+            // Animación del texto
+            meaningBox.style.transform = "scale(1.1)";
+            setTimeout(() => {
+                meaningBox.style.transform = "scale(1)";
+            }, 200);
+
+            // Vibración en móvil
+            if (navigator.vibrate) {
+                navigator.vibrate(50);
+            }
+
+            // Explosión de corazones
+            createHeartExplosion();
+
+            // Visual feedback en el emoji
+            emoji.style.transform = "scale(1.3) rotate(15deg)";
+            emoji.style.background = "rgba(255, 105, 180, 0.4)";
+            setTimeout(() => {
+                emoji.style.transform = "";
+                emoji.style.background = "";
+            }, 400);
+
+            console.log('Emoji tocado:', mensaje);
+        }
+
+        updateProgress();
+    </script>
+
+</body>
+</html>
